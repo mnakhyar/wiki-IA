@@ -1,0 +1,21 @@
+# check if there is at least one published port
+
+#! wiki-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: wiki-published
+    namespace: wiki
+    labels:
+        com.docker.compose.project: wiki
+        com.docker.compose.service: wiki
+spec:
+    selector:
+        com.docker.compose.project: wiki
+        com.docker.compose.service: wiki
+    ports:
+        - name: wiki-80
+          port: 80
+          protocol: TCP
+          targetPort: wiki-3000

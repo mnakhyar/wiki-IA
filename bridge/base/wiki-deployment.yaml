@@ -1,0 +1,48 @@
+#! wiki-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: wiki
+    namespace: wiki
+    labels:
+        com.docker.compose.project: wiki
+        com.docker.compose.service: wiki
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: wiki
+            com.docker.compose.service: wiki
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: wiki
+                com.docker.compose.service: wiki
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: wiki
+                  image: ghcr.io/requarks/wiki:2
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DB_HOST
+                      value: "db"
+                    - name: DB_NAME
+                      value: "wiki"
+                    - name: DB_PASS
+                      value: "wikijsrocks"
+                    - name: DB_PORT
+                      value: "5432"
+                    - name: DB_TYPE
+                      value: "postgres"
+                    - name: DB_USER
+                      value: "wikijs"
+                  ports:
+                    - name: wiki-3000
+                      containerPort: 3000
+                    - name: wiki-3443
+                      containerPort: 3443
